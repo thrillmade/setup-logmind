@@ -302,7 +302,9 @@ runs:
             fi
             BIN_DIR="${PREFIX}/bin"
             mkdir -p "${BIN_DIR}"
-            unzip -q -o "${TMP}/${ARCHIVE}" -d "${BIN_DIR}"
+            # Windows' own tar opens zip files. GitHub's machine no longer has
+            # unzip, and Git Bash's tar can't read a zip, so name this one.
+            "$(cygpath -u "${SYSTEMROOT}")/System32/tar.exe" -xf "$(cygpath -w "${TMP}/${ARCHIVE}")" -C "$(cygpath -w "${BIN_DIR}")"
             BIN_PATH="${BIN_DIR}/logmind.exe"
             ;;
           *)
